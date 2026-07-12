@@ -119,6 +119,13 @@
         </div>
       `;
     }
+
+    // allow linking straight to a question, e.g. /?q=open+tickets
+    const startingQuestion = new URLSearchParams(window.location.search).get("q");
+    if (startingQuestion) {
+      document.getElementById("question").value = startingQuestion;
+      ask();
+    }
   </script>
 </body>
 </html>
